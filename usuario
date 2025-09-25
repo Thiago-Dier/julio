@@ -1,0 +1,10 @@
+echo "Informe o nome do usuario: "
+read usuario
+
+cut -f 1 -d : /etc/passwd | grep -i $usuario > /dev/null
+
+if [ $? -eq 0 ]; then
+        echo "$usuario eh um usuario cadastrado"
+else
+        echo "$usuario nao eh um usuario cadastrado"
+fi

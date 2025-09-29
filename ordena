@@ -1,0 +1,20 @@
+if [ $# -eq 0 ]; then
+    echo "Uso: $0 palavra1 palavra2 ..."
+    exit 1
+fi
+
+TMP=$(mktemp)
+
+count=0
+while [ $# -gt 0 ]; do
+    echo "$1" >> "$TMP"
+    shift
+    count=$((count+1))
+done
+
+echo "Foram informados $count parametros"
+echo
+
+sort "$TMP"
+
+rm -f "$TMP"

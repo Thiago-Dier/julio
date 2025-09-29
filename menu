@@ -1,0 +1,28 @@
+while true; do
+    echo "==============================="
+    echo "1 – Exibir o status da utilização das partições do sistem "
+    echo "2 – Exibir a relação de usuários logados"
+    echo "3 – Exibir a data e hora do sistema"
+    echo "4 – Sair"
+    echo -n "Informe a opção: "
+    read opcao
+
+    case $opcao in
+        1)
+            df -h
+            ;;
+        2)
+            who
+            ;;
+        3)
+            date
+            ;;
+        4)
+            echo "Saindo..."
+            break
+            ;;
+        *)
+            echo "Opção não disponível"
+            ;;
+    esac
+done

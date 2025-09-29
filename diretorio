@@ -1,0 +1,19 @@
+if [ -z "$1" ]; then
+    echo "Uso: $0 <caminho_do_diretorio>"
+    exit 1
+fi
+
+DIR="$1"
+
+if [ ! -d "$DIR" ]; then
+    echo "Erro: $DIR não é um diretório."
+    exit 1
+fi
+
+for item in `ls "$DIR"`; do
+    if [ -d "$DIR/$item" ]; then
+        echo "$item (dir)"
+    else
+        echo "$item"
+    fi
+done

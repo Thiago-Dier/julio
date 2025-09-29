@@ -1,0 +1,42 @@
+if [ $# -eq 0 ]; then
+    echo -n "Entre com o primeiro operando: "
+    read op1
+    echo -n "Entre com o operador (+ - \* /): "
+    read oper
+    echo -n "Entre com o segundo operando: "
+    read op2
+else
+
+    if [ $# -ne 3 ]; then
+        echo "Uso: $0 <operando1> <operador> <operando2>"
+        exit 1
+    fi
+    op1=$1
+    oper=$2
+    op2=$3
+fi
+  
+case $oper in
+    +)
+        resultado=$((op1 + op2))
+        ;;
+    -)
+        resultado=$((op1 - op2))
+        ;;
+    \*)
+        resultado=$((op1 * op2))
+        ;;
+    /)
+        if [ "$op2" -eq 0 ]; then
+            echo "Erro: divisão por zero não permitida."
+            exit 1
+        fi
+        resultado=$((op1 / op2))
+        ;;
+    *)
+        echo "Operador inválido. Use +, -, * ou /."
+        exit 1
+        ;;
+esac
+
+echo "Operação $op1 $oper $op2 = $resultado"
